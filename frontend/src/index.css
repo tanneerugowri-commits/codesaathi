@@ -1,0 +1,149 @@
+:root {
+  --bg-primary: #4c602a; /* Olive green */
+  --bg-secondary: #5d7535;
+  --bg-surface: rgba(255, 255, 255, 0.95);
+  --text-primary: #5a0f1c; /* Deep wine red (Maroon) */
+  --text-body: #2d2d2d;
+  --text-inverse: #f0f0f0;
+  --accent-glow: #6fa8ff; /* Soft blue */
+  --button-hover: #7b1224;
+  --border-radius: 12px;
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 30px rgba(111, 168, 255, 0.4);
+  --transition-speed: 300ms;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #1e2610; /* Deep olive / near black */
+  --bg-secondary: #2c3818;
+  --bg-surface: rgba(30, 38, 16, 0.95);
+  --text-primary: #e67d8f; /* Lighter maroon for dark mode readibility */
+  --text-body: #f0f0f0; /* Soft off-white */
+  --text-inverse: #1e2610;
+  --accent-glow: #3d79d6;
+  --button-hover: #9c2235;
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 30px rgba(61, 121, 214, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+  min-height: 100vh;
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cormorant', serif;
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: color var(--transition-speed) ease;
+}
+
+input, button, textarea {
+  font-family: 'Inter', sans-serif;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: var(--text-primary);
+  color: var(--text-inverse);
+  padding: 10px 24px;
+  border-radius: var(--border-radius);
+  transition: all var(--transition-speed) ease;
+  font-weight: 500;
+}
+
+button:hover:not(:disabled) {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-subtle);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a1a1a;
+  outline: none;
+  transition: all var(--transition-speed) ease;
+}
+
+[data-theme='dark'] input {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255,255,255,0.1);
+  color: var(--text-body);
+}
+
+input:focus {
+  border-color: var(--accent-glow);
+  box-shadow: 0 0 0 3px rgba(111, 168, 255, 0.2);
+}
+
+/* Utilities */
+.aura-glow {
+  text-shadow: 0 0 20px rgba(111, 168, 255, 0.6);
+  animation: pulse-glow 3s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from { text-shadow: 0 0 15px rgba(111, 168, 255, 0.4); }
+  to { text-shadow: 0 0 30px rgba(111, 168, 255, 0.8); }
+}
+
+.surface-card {
+  background: var(--bg-surface);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  box-shadow: var(--shadow-subtle);
+  transition: all var(--transition-speed) ease;
+}
+
+.center-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations hooks */
+.fade-in {
+  animation: fadeIn var(--transition-speed) ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+}
